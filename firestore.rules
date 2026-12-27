@@ -1,0 +1,216 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ── Global Default Deny Safety Net ────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Shared Primitives ─────────────────────────────────────────────────────
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'rnmaurya669@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ── Entity Validation Blueprints (no resource/diff calls inside) ─────────
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'savedAddress', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 15 && data.phone.matches('^$|^[0-9+\\-\\s]{10,15}$')))
+        && (!('savedAddress' in data) || (data.savedAddress is string && data.savedAddress.size() <= 280))
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderStatus(s) {
+      return s in ['placed', 'confirmed', 'preparing', 'ready', 'out_for_delivery', 'delivered', 'cancelled'];
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderCode', 'userId', 'customerName', 'customerPhone',
+          'orderType', 'deliveryAddress', 'paymentMethod', 'status',
+          'subtotal', 'deliveryFee', 'total', 'hasUnpricedItems',
+          'itemCount', 'note', 'itemsSummary', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderCode', 'userId', 'customerName', 'customerPhone',
+          'orderType', 'deliveryAddress', 'paymentMethod', 'status',
+          'subtotal', 'deliveryFee', 'total', 'hasUnpricedItems',
+          'itemCount', 'note', 'itemsSummary', 'createdAt', 'updatedAt'
+        ])
+        && data.orderCode is string && data.orderCode.size() >= 7 && data.orderCode.size() <= 16 && data.orderCode.matches('^FC-[0-9]{4,8}$')
+        && data.userId is string && isValidId(data.userId)
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80
+        && data.customerPhone is string && data.customerPhone.size() >= 10 && data.customerPhone.size() <= 15 && data.customerPhone.matches('^[0-9+\\-\\s]{10,15}$')
+        && data.orderType in ['Delivery', 'Takeaway', 'Dine-In']
+        && data.deliveryAddress is string && data.deliveryAddress.size() <= 280
+        && (data.orderType != 'Delivery' || data.deliveryAddress.size() >= 5)
+        && data.paymentMethod in ['Cash on Delivery', 'Google Pay / UPI', 'Pay at Café']
+        && isValidOrderStatus(data.status)
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 50000
+        && data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee <= 200
+        && data.total is number && data.total >= 0 && data.total <= 50200
+        && data.total == data.subtotal + data.deliveryFee
+        && data.hasUnpricedItems is bool
+        && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 50
+        && data.note is string && data.note.size() <= 240
+        && data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderItem(data) {
+      return data.keys().hasAll(['menuItemId', 'name', 'category', 'qty', 'isPriceOnConfirm', 'createdAt'])
+        && data.keys().hasOnly(['menuItemId', 'name', 'category', 'qty', 'unitPrice', 'isPriceOnConfirm', 'createdAt'])
+        && data.menuItemId is string && data.menuItemId.size() >= 1 && data.menuItemId.size() <= 64 && data.menuItemId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.qty is int && data.qty >= 1 && data.qty <= 20
+        && (!('unitPrice' in data) || data.unitPrice == null || (data.unitPrice is number && data.unitPrice >= 0 && data.unitPrice <= 5000))
+        && data.isPriceOnConfirm is bool
+        && data.createdAt is timestamp;
+    }
+
+    // ── /users/{userId} (PII strictly isolated) ───────────────────────────────
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().email == request.auth.token.email
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && (
+          (isOwner(userId)
+            && incoming().uid == existing().uid
+            && incoming().email == existing().email
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'savedAddress', 'photoURL', 'updatedAt']))
+          || (isAdmin()
+            && incoming().uid == existing().uid
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'savedAddress', 'photoURL', 'updatedAt']))
+        );
+
+      allow delete: if false;
+    }
+
+    // ── /admins/{adminUid} (no client writes) ─────────────────────────────────
+    match /admins/{adminUid} {
+      allow read, write: if false;
+    }
+
+    // ── /orders/{orderId} (Zomato-style online ordering) ──────────────────────
+    match /orders/{orderId} {
+      allow get: if isSignedIn()
+        && isValidId(orderId)
+        && (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'placed'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().orderCode == existing().orderCode
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Café Admin can update order status or confirm final pricing
+          (isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'subtotal', 'deliveryFee', 'total', 'hasUnpricedItems', 'updatedAt'
+            ]))
+          ||
+          // Tier 2: Customer can ONLY cancel their own order while still in 'placed' state
+          (existing().userId == request.auth.uid
+            && existing().status == 'placed'
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+
+      allow delete: if isAdmin() && isValidId(orderId);
+
+      // ── /orders/{orderId}/items/{itemId} (Master Gate + Atomicity) ──────────
+      match /items/{itemId} {
+        allow get: if isSignedIn()
+          && isValidId(orderId)
+          && isValidId(itemId)
+          && (
+            get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
+            || isAdmin()
+          );
+
+        allow list: if isSignedIn()
+          && isValidId(orderId)
+          && (
+            get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
+            || isAdmin()
+          );
+
+        allow create: if isVerifiedUser()
+          && isValidId(orderId)
+          && isValidId(itemId)
+          && isValidOrderItem(incoming())
+          && incoming().createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/orders/$(orderId))
+          && getAfter(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid;
+
+        allow update: if false;
+        allow delete: if isAdmin() && isValidId(orderId) && isValidId(itemId);
+      }
+    }
+  }
+}

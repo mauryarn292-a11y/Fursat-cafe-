@@ -1,0 +1,6 @@
+{
+  "name": "Oat & Ember",
+  "description": "Fursat Café, Kutchery Rd, Nirala Nagar, Raebareli — Tea, coffee, burgers, pizza, pasta, shakes & small eats. Open Mon–Sun, 11 AM–10 PM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

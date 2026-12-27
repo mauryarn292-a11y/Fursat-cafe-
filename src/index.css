@@ -1,0 +1,774 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/fraunces/v40/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58njr1a03gg7S2nfgRYIcNxyTCf7T.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2") format("woff2");
+}
+
+:root {
+  --linen: #F2ECE4;
+  --linen-dim: #D9CEC1;
+  --taupe: #C8B8A9;
+  --caramel: #C9A27E;
+  --mocha: #8B5E3C;
+  --ink: #2F2219;
+  --head: #3B2719;
+  --splash-bg: #1F150F;
+
+  --u: min(calc(100vw / 1440), calc(100vh / 668));
+  --n: min(calc(100vw / 1440), 1.25px);
+  --r: 1px;
+  --ox: 0px;
+  --oy: 0px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--linen);
+  color: var(--ink);
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+}
+
+html.splash-lock {
+  overflow: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--linen);
+  color: var(--ink);
+}
+
+button,
+a {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--mocha);
+  outline-offset: 2px;
+}
+
+/* ── Fixed Navigation ─────────────────────────────────────────────────────── */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(150 * var(--n));
+  z-index: 20;
+  pointer-events: none;
+  color: var(--ink);
+  transition: opacity 0.12s linear;
+}
+
+.site-nav__interactive {
+  pointer-events: auto;
+}
+
+.site-nav.nav-hidden .site-nav__interactive {
+  pointer-events: none !important;
+}
+
+.site-nav.nav-scrolled {
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 236, 228, 0.94) 0%,
+    rgba(242, 236, 228, 0.72) 72%,
+    rgba(242, 236, 228, 0) 100%
+  );
+}
+
+.site-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(22 * var(--n));
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: calc(33 * var(--n));
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+
+.site-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(97 * var(--n));
+  display: flex;
+  align-items: center;
+  gap: calc(33 * var(--n));
+}
+
+.site-link {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: calc(18.5 * var(--n));
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.18s ease;
+}
+
+.site-link:hover {
+  opacity: 0.72;
+}
+
+.site-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: calc(-8 * var(--n));
+  right: calc(-8 * var(--n));
+  bottom: calc(-9.6 * var(--n));
+  height: calc(2.6 * var(--n));
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.site-tools {
+  position: absolute;
+  right: calc(58 * var(--n));
+  top: calc(40 * var(--n));
+  display: flex;
+  align-items: center;
+  gap: calc(34 * var(--n));
+}
+
+.tool-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  margin: -4px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.tool-icon-btn:hover {
+  opacity: 0.7;
+  transform: translateY(-1px);
+}
+
+.tool-icon-btn svg {
+  width: calc(28 * var(--n));
+  height: calc(28 * var(--n));
+  display: block;
+}
+
+.tool-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -7px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--mocha);
+  color: var(--linen);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.signin-pill {
+  height: calc(41 * var(--n));
+  padding: 0 calc(30 * var(--n));
+  border: calc(1.6 * var(--n)) solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: calc(18.5 * var(--n));
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.signin-pill:hover {
+  background: var(--ink);
+  color: var(--linen);
+}
+
+/* Stream overlay drawn in front of the navbar */
+#streamCanvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  z-index: 21;
+  pointer-events: none;
+}
+
+/* ── Splash Canvas ────────────────────────────────────────────────────────── */
+#splash {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100;
+  pointer-events: none;
+  background: #1C130E;
+}
+
+/* ── Section 1: Scroll Film ───────────────────────────────────────────────── */
+.film {
+  position: relative;
+  width: 100%;
+  height: 500vh;
+  background: var(--linen);
+}
+
+.film-stage {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--linen);
+}
+
+.film-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform, filter, opacity;
+}
+
+.crema-word {
+  position: absolute;
+  left: 3.1%;
+  top: 36.7%;
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+  font-size: calc(236 * var(--u));
+  line-height: 0.75;
+  color: transparent;
+  -webkit-text-stroke: calc(1.3 * var(--u)) rgba(139, 94, 60, 0.72);
+  transform-origin: 30% 50%;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  z-index: 3;
+}
+
+.hero-head {
+  position: absolute;
+  left: calc(50% + 245 * var(--u));
+  top: calc(50% - 176 * var(--u));
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+  will-change: opacity, transform;
+}
+
+.hero-head h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: calc(95 * var(--u));
+  line-height: 0.885;
+  letter-spacing: -0.002em;
+  color: var(--head);
+  margin: 0;
+}
+
+.hero-head h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-spec {
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+  font-size: calc(30.5 * var(--u));
+  letter-spacing: 0.04em;
+  word-spacing: 0.28em;
+  margin-top: calc(31 * var(--u));
+  margin-left: calc(2 * var(--u));
+  color: var(--head);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Entrance fade once splash opens */
+html:not(.in) .hero-head {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html.in .hero-head {
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#ribCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ── Scroll cue at bottom of Section 1 opening ────────────────────────────── */
+.scroll-cue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.65;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* ── Section 2: Circle Reveal & 3D Bag Carousel ───────────────────────────── */
+.products-reveal-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 15;
+  overflow: hidden;
+  background: var(--linen-dim);
+  will-change: clip-path, opacity;
+  pointer-events: none;
+}
+
+.products-reveal-layer.is-active {
+  pointer-events: auto;
+}
+
+.products-anchor {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--linen);
+}
+
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--linen-dim);
+  transition: background-color 0.6s ease;
+}
+
+.carousel-stage.is-warm {
+  background: var(--linen);
+}
+
+.carousel-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.carousel-canvas-mount:active {
+  cursor: grabbing;
+}
+
+/* Contained 1440x728 overlay frame using --r, --ox, --oy */
+.carousel-frame {
+  position: absolute;
+  left: var(--ox);
+  top: var(--oy);
+  width: calc(1440 * var(--r));
+  height: calc(728 * var(--r));
+  pointer-events: none;
+  z-index: 8;
+}
+
+.bag-info-panel {
+  position: absolute;
+  left: calc(64 * var(--r));
+  bottom: calc(62 * var(--r));
+  max-width: calc(430 * var(--r));
+  pointer-events: auto;
+}
+
+.bag-kicker {
+  font-size: max(11px, calc(13 * var(--r)));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mocha);
+  margin-bottom: calc(8 * var(--r));
+}
+
+.bag-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: max(26px, calc(46 * var(--r)));
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  color: var(--head);
+  text-wrap: balance;
+}
+
+.bag-meta {
+  margin-top: calc(12 * var(--r));
+  font-size: max(12px, calc(15 * var(--r)));
+  font-weight: 500;
+  color: rgba(47, 34, 25, 0.78);
+  line-height: 1.4;
+}
+
+.bag-notes {
+  margin-top: calc(10 * var(--r));
+  font-size: max(12px, calc(14.5 * var(--r)));
+  color: rgba(47, 34, 25, 0.7);
+  line-height: 1.5;
+}
+
+.bag-actions-panel {
+  position: absolute;
+  right: calc(64 * var(--r));
+  bottom: calc(62 * var(--r));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(16 * var(--r));
+  pointer-events: auto;
+}
+
+.bag-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: calc(14 * var(--r));
+}
+
+.bag-price {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: max(22px, calc(32 * var(--r)));
+  color: var(--head);
+  font-variant-numeric: tabular-nums;
+}
+
+.bag-weight {
+  font-size: max(12px, calc(14 * var(--r)));
+  font-weight: 500;
+  color: rgba(47, 34, 25, 0.65);
+}
+
+.bag-cta-row {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--r));
+}
+
+.cta-mocha {
+  height: max(40px, calc(48 * var(--r)));
+  padding: 0 max(20px, calc(28 * var(--r)));
+  border-radius: 999px;
+  border: 0;
+  background: var(--mocha);
+  color: var(--linen);
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: max(13px, calc(15 * var(--r)));
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.cta-mocha:hover {
+  background: #734c2f;
+  transform: translateY(-1px);
+}
+
+.cta-outline {
+  height: max(40px, calc(48 * var(--r)));
+  padding: 0 max(16px, calc(22 * var(--r)));
+  border-radius: 999px;
+  border: 1.5px solid rgba(47, 34, 25, 0.35);
+  background: transparent;
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  font-size: max(13px, calc(15 * var(--r)));
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cta-outline:hover {
+  border-color: var(--ink);
+  background: rgba(47, 34, 25, 0.06);
+}
+
+.carousel-controls {
+  position: absolute;
+  left: 50%;
+  bottom: calc(64 * var(--r));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: max(12px, calc(18 * var(--r)));
+  pointer-events: auto;
+}
+
+.carousel-arrow {
+  width: max(36px, calc(40 * var(--r)));
+  height: max(36px, calc(40 * var(--r)));
+  border-radius: 999px;
+  border: 1.5px solid rgba(47, 34, 25, 0.28);
+  background: rgba(242, 236, 228, 0.85);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.carousel-arrow:hover {
+  border-color: var(--ink);
+  background: var(--linen);
+  transform: scale(1.04);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--taupe);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.carousel-dot[data-active="true"] {
+  width: 24px;
+  background: var(--mocha);
+}
+
+.carousel-bag-label-top {
+  position: absolute;
+  left: 50%;
+  top: calc(158 * var(--r));
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.carousel-bag-label-top .sub {
+  font-size: max(11px, calc(13 * var(--r)));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(47, 34, 25, 0.58);
+}
+
+.products-anchor {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--linen);
+  z-index: 16;
+}
+
+.fursat-content {
+  position: relative;
+  z-index: 18;
+  background: var(--linen);
+  color: var(--ink);
+}
+
+.fursat-section {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 92px 28px;
+}
+
+.fursat-divider {
+  border-top: 1px solid rgba(47, 34, 25, 0.12);
+}
+
+.fursat-photo-card img {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fursat-photo-card:hover img {
+  transform: scale(1.035);
+}
+
+/* ── Small-screen tier ────────────────────────────────────────────────────── */
+@media (max-width: 819px), (orientation: portrait) and (max-width: 1024px) {
+  :root {
+    --n: min(calc(100vw / 600), 1px);
+  }
+
+  .film-stage {
+    --u: calc(100vw / 820);
+  }
+
+  .site-logo {
+    left: calc(40 * var(--n));
+    transform: none;
+    text-align: left;
+    font-size: max(20px, calc(32 * var(--n)));
+  }
+
+  .site-links {
+    top: calc(96 * var(--n));
+    gap: calc(22 * var(--n));
+  }
+
+  .site-link {
+    font-size: max(12px, calc(18 * var(--n)));
+  }
+
+  .site-tools {
+    right: calc(30 * var(--n));
+    gap: calc(22 * var(--n));
+  }
+
+  .tool-icon-btn svg {
+    width: max(20px, calc(26 * var(--n)));
+    height: max(20px, calc(26 * var(--n)));
+  }
+
+  .signin-pill {
+    font-size: max(12px, calc(18 * var(--n)));
+    height: max(30px, calc(41 * var(--n)));
+    padding: 0 max(14px, calc(22 * var(--n)));
+  }
+
+  .hero-head {
+    left: 6%;
+    top: max(112px, 13vh);
+  }
+
+  .hero-head h1 {
+    font-size: calc(118 * var(--u));
+  }
+
+  .hero-spec {
+    font-size: max(12px, calc(34 * var(--u)));
+    margin-top: calc(26 * var(--u));
+  }
+
+  .crema-word {
+    left: 4%;
+    top: 24%;
+    font-size: calc(250 * var(--u));
+  }
+
+  .carousel-frame {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .bag-info-panel {
+    left: 20px;
+    right: 20px;
+    bottom: 132px;
+    max-width: none;
+    text-align: center;
+  }
+
+  .bag-actions-panel {
+    left: 20px;
+    right: 20px;
+    bottom: 66px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .carousel-controls {
+    bottom: 20px;
+  }
+
+  .carousel-bag-label-top {
+    top: max(108px, 15vh);
+  }
+
+  .fursat-section {
+    padding: 56px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film {
+    height: 100vh;
+  }
+}
