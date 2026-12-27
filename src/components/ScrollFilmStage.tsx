@@ -633,7 +633,7 @@ export function ScrollFilmStage({
   }, []);
 
   return (
-    <section ref={filmRef} className="film" id="home" aria-label="Oat & Ember spiral pour film">
+    <section ref={filmRef} className="film" id="home" aria-label="Fursat Café spiral pour film">
       <div className="film-stage">
         <canvas ref={canvasRef} className="film-canvas" aria-hidden="true" />
 
@@ -646,7 +646,7 @@ export function ScrollFilmStage({
             <span>FURSAT</span>
             <span>CAFÉ.</span>
           </h1>
-          <div className="hero-spec">11 AM – 10 PM · 4.3 ★ · RAEBARELI</div>
+          <div className="hero-spec">11 AM – 10 PM · KUTCHERY RD · RAEBARELI</div>
         </div>
 
         <div ref={cueRef} className="scroll-cue" aria-hidden="true">

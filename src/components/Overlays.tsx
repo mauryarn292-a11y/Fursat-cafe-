@@ -231,16 +231,16 @@ export function Overlays({
               <div className="border-b border-[#2F2219]/12 pb-4">
                 <div className="inline-flex items-center gap-1.5 font-semibold text-[#3B2719]">
                   <Star size={14} fill="#8B5E3C" stroke="#8B5E3C" />
-                  {CAFE_INFO.rating} Rating ({CAFE_INFO.reviewCount} reviews)
+                  {CAFE_INFO.tagline}
                 </div>
-                <p className="text-[#2F2219]/78 mt-1">{CAFE_INFO.reviewHighlight}</p>
+                <p className="text-[#2F2219]/78 mt-1">{CAFE_INFO.motto} — {CAFE_INFO.timings}</p>
               </div>
               <div className="border-b border-[#2F2219]/12 pb-4">
                 <div className="inline-flex items-center gap-1.5 font-semibold text-[#3B2719]">
                   <MapPin size={14} /> Kutchery Rd, Nirala Nagar
                 </div>
                 <p className="text-[#2F2219]/78 mt-1">
-                  Near Bata Showroom · {CAFE_INFO.timings} · Free parking lot available.
+                  Near Bata Showroom, opposite Kotak Mahindra Bank · {CAFE_INFO.timings}.
                 </p>
               </div>
               <div className="border-b border-[#2F2219]/12 pb-4">

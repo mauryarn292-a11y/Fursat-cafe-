@@ -122,7 +122,7 @@ export const POLICIES: readonly PolicyDoc[] = [
       {
         heading: "3. Café Etiquette & Parking",
         body: [
-          "We are a family-friendly café offering free parking. Please respect other guests, café seating, and staff while visiting.",
+          "We are a family-friendly café with relaxed indoor seating. Please respect other guests, café seating, and staff while visiting.",
         ],
       },
       {

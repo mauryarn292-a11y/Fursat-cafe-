@@ -23,6 +23,29 @@ const QUICK_PROMPTS = [
   "Timings & address?",
 ] as const;
 
+
+// GitHub Pages par server nahi chalta, isliye /api/chat fail ho to
+// cafe ki asli jaankari se local jawab do (koi jhootha daam nahi).
+function localFallbackReply(question: string): string {
+  const q = question.toLowerCase();
+  if (q.includes("timing") || q.includes("time") || q.includes("khul") || q.includes("open") || q.includes("address") || q.includes("kahan") || q.includes("location")) {
+    return `Hum roz ${CAFE_INFO.timings.replace("Mon–Sun: ", "")} khule hain. Address: ${CAFE_INFO.address}. Call/WhatsApp: ${CAFE_INFO.phone}.`;
+  }
+  if (q.includes("crispy paneer")) {
+    return "Crispy Paneer burger menu card par ₹150 ka hai. Order ke liye WhatsApp karein: " + CAFE_INFO.phone;
+  }
+  if (q.includes("pizza")) {
+    return "Pizza menu card se: Margherita 7\" ₹80, Capsicum Onion 7\" ₹100, Garden Fresh 9\" ₹250, Full House 9\" ₹300, Smokey Paneer 9\" ₹300.";
+  }
+  if (q.includes("100") || q.includes("sasta") || q.includes("budget")) {
+    return "₹100 ke andar menu card par O.G. Burger ₹50, Vada Paw ₹50, Masala Punch ₹70, Peri Peri Pop ₹80, Margherita Pizza ₹80, Veg Maggie ₹80 aur bhi items hain.";
+  }
+  if (q.includes("price") || q.includes("daam") || q.includes("menu")) {
+    return "Poora menu isi page ke Menu section mein hai, daam cafe ke menu card se liye gaye hain. Coffee/shakes ke daam ke liye WhatsApp karein: " + CAFE_INFO.phone;
+  }
+  return `Namaste! Timings, address ya menu ke baare mein poochiye, ya seedha WhatsApp karein: ${CAFE_INFO.phone} (${CAFE_INFO.timings}).`;
+}
+
 interface CafeChatWidgetProps {
   visible: boolean;
   isOpen: boolean;
@@ -110,12 +133,16 @@ export function CafeChatWidget({
           text: replyText,
         },
       ]);
-    } catch (err) {
-      const message =
-        err instanceof Error && err.message
-          ? err.message
-          : "Something went wrong. Please try again.";
-      setError(message);
+    } catch {
+      // Server (GitHub Pages) par uplabdh nahi — local jawab do.
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${idCounterRef.current++}`,
+          role: "assistant",
+          text: localFallbackReply(text),
+        },
+      ]);
     } finally {
       setLoading(false);
     }

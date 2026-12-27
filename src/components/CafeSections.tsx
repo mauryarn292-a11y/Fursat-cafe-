@@ -61,7 +61,7 @@ export function CafeSections({
               type="button"
               onClick={() =>
                 onOpenLightbox(
-                  "/assets/fursat/menu-card.jpg",
+                  `${import.meta.env.BASE_URL}assets/fursat/menu-card.jpg`,
                   "Fursat Café Printed Menu Card",
                   "Burgers, Pizza, Pasta, Momos, Fries, Small Eats, Wraps, Maggie & Desserts",
                 )
@@ -214,15 +214,12 @@ export function CafeSections({
             </div>
 
             <div className="lg:col-span-5 lg:text-right">
-              <div className="inline-flex items-center gap-2 text-[#3B2719] font-[Fraunces] text-2xl font-extrabold tabular-nums">
+              <div className="inline-flex items-center gap-2 text-[#3B2719] font-[Fraunces] text-2xl font-extrabold">
                 <Star size={20} fill="#8B5E3C" stroke="#8B5E3C" />
-                <span>{CAFE_INFO.rating}</span>
-                <span className="font-[Manrope] text-sm font-medium text-[#2F2219]/65">
-                  ({CAFE_INFO.reviewCount} reviews)
-                </span>
+                <span>{CAFE_INFO.motto}</span>
               </div>
               <p className="text-sm text-[#2F2219]/78 mt-1.5">
-                &ldquo;{CAFE_INFO.reviewHighlight}&rdquo;
+                {CAFE_INFO.timings} · {CAFE_INFO.instagramHandle}
               </p>
             </div>
           </div>
