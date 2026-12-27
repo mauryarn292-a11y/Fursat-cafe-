@@ -1,3 +1,8 @@
+// Cafe photos live in the repo's public/ folder on main; the gh-pages
+// deploy only carries text files, so photos are served via CDN from main.
+export const PHOTO_BASE =
+  "https://cdn.jsdelivr.net/gh/mauryarn292-a11y/Fursat-cafe-@main/public/";
+
 export const ASSETS = {
   filmMp4:
     "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_061652_a83848ad-f985-4d9f-a404-dc7ef760ee03.mp4",
@@ -23,7 +28,7 @@ export const CAFE_INFO = {
     "https://www.google.com/maps/search/?api=1&query=Fursat+Cafe+Kutchery+Rd+near+Bata+Showroom+Nirala+Nagar+Raebareli+229001",
   instagramHandle: "@fursateindia",
   instagramUrl: "https://www.instagram.com/fursateindia/",
-  instagramQr: `${import.meta.env.BASE_URL}assets/fursat/instagram-qr.jpg`,
+  instagramQr: `${PHOTO_BASE}assets/fursat/instagram-qr.jpg`,
   reelUrl: "https://www.instagram.com/reel/DgmEZV7pncA/?evlk=djluNjFicmQ3MTB3",
   reelEmbedUrl: "https://www.instagram.com/reel/DgmEZV7pncA/embed/",
   amenities: [
@@ -146,7 +151,7 @@ export const SIGNATURE_ITEMS: readonly SignatureShowcaseItem[] = [
     notes: "Crunchy paneer patty, cheddar melt, jalapeños, house dip",
     description:
       "A visitor-recommended café staple on a toasted sesame bun with crisp lettuce, fresh tomato, red onion, and creamy sauce.",
-    image: `${import.meta.env.BASE_URL}assets/fursat/crispy-burger.jpg`,
+    image: `${PHOTO_BASE}assets/fursat/crispy-burger.jpg`,
     accentColor: "#8B5E3C",
     cardBg: "#F5EFE7",
     cardInk: "#2F2219",
@@ -161,7 +166,7 @@ export const SIGNATURE_ITEMS: readonly SignatureShowcaseItem[] = [
     notes: "Caramelized biscuit swirl, whipped cream, espresso chill",
     description:
       "Chilled, thick, and topped with spiced biscuit crumble and velvety cream — made for slow Raebareli evenings.",
-    image: `${import.meta.env.BASE_URL}assets/fursat/biscoff-shake.jpg`,
+    image: `${PHOTO_BASE}assets/fursat/biscoff-shake.jpg`,
     accentColor: "#B37A48",
     cardBg: "#EFE6DA",
     cardInk: "#2F2219",
@@ -176,7 +181,7 @@ export const SIGNATURE_ITEMS: readonly SignatureShowcaseItem[] = [
     notes: "Hand-stretched crust, olives, peppers, corn, mushrooms",
     description:
       "Our heartiest wood-style pie loaded generously for sharing around a booth with friends and family.",
-    image: `${import.meta.env.BASE_URL}assets/fursat/full-house-pizza.jpg`,
+    image: `${PHOTO_BASE}assets/fursat/full-house-pizza.jpg`,
     accentColor: "#9E4632",
     cardBg: "#3A2C23",
     cardInk: "#F2ECE4",
@@ -191,7 +196,7 @@ export const SIGNATURE_ITEMS: readonly SignatureShowcaseItem[] = [
     notes: "Roasted hazelnut, velvety microfoam, crushed nuts",
     description:
       "Balanced espresso folded into warm milk with toasted hazelnut aroma and a gentle nutty finish.",
-    image: `${import.meta.env.BASE_URL}assets/fursat/hazelnut-latte.jpg`,
+    image: `${PHOTO_BASE}assets/fursat/hazelnut-latte.jpg`,
     accentColor: "#C9A27E",
     cardBg: "#E6DACB",
     cardInk: "#2F2219",
@@ -206,7 +211,7 @@ export const SIGNATURE_ITEMS: readonly SignatureShowcaseItem[] = [
     notes: "Penne, broccoli, sweet corn, mushrooms, herb cream",
     description:
       "Silky garlic-herb cream sauce tossed hot with garden vegetables and al dente penne.",
-    image: `${import.meta.env.BASE_URL}assets/fursat/white-sauce-pasta.jpg`,
+    image: `${PHOTO_BASE}assets/fursat/white-sauce-pasta.jpg`,
     accentColor: "#8B5E3C",
     cardBg: "#F7F2EB",
     cardInk: "#2F2219",
@@ -221,7 +226,7 @@ export const SIGNATURE_ITEMS: readonly SignatureShowcaseItem[] = [
     notes: "Pull-apart herb loaf, melted cheese, corn, dip",
     description:
       "Freshly baked garlic bread stuffed with warm spiced cheese and sweet corn, served beside our tangy dip.",
-    image: `${import.meta.env.BASE_URL}assets/fursat/stuffed-garlic-bread.jpg`,
+    image: `${PHOTO_BASE}assets/fursat/stuffed-garlic-bread.jpg`,
     accentColor: "#A66A3A",
     cardBg: "#2F2219",
     cardInk: "#F2ECE4",
@@ -261,11 +266,11 @@ export const MENU_CATEGORIES: readonly MenuCategory[] = [
 // Complete menu read directly from Fursat Café's printed menu card + café beverage offerings
 export const FULL_MENU: readonly MenuItem[] = [
   // Burgers
-  { id: "m-og-burger", name: "O.G. Burger", category: "Burgers", price: 50, note: "Classic crispy patty", image: `${import.meta.env.BASE_URL}assets/fursat/visitor-burgers.jpg` },
+  { id: "m-og-burger", name: "O.G. Burger", category: "Burgers", price: 50, note: "Classic crispy patty", image: `${PHOTO_BASE}assets/fursat/visitor-burgers.jpg` },
   { id: "m-masala-punch", name: "Masala Punch", category: "Burgers", price: 70, note: "Spiced Indian-style patty" },
   { id: "m-peri-peri-pop", name: "Peri Peri Pop", category: "Burgers", price: 80, note: "Zesty peri peri kick" },
   { id: "m-cheese-filled", name: "Cheese Filled", category: "Burgers", price: 100, note: "Molten cheese center" },
-  { id: "m-crispy-paneer", name: "Crispy Paneer", category: "Burgers", price: 150, note: "House favourite", image: `${import.meta.env.BASE_URL}assets/fursat/crispy-burger.jpg` },
+  { id: "m-crispy-paneer", name: "Crispy Paneer", category: "Burgers", price: 150, note: "House favourite", image: `${PHOTO_BASE}assets/fursat/crispy-burger.jpg` },
   { id: "m-mushroom-cheese", name: "Mushroom Cheese", category: "Burgers", price: 160, note: "Sautéed mushroom & cheese" },
   { id: "m-tangy-paneer", name: "Tangy Paneer", category: "Burgers", price: 180, note: "Signature tangy glaze" },
   { id: "m-double-trouble", name: "Double Trouble", category: "Burgers", price: 200, note: "Double stacked burger" },
@@ -273,42 +278,42 @@ export const FULL_MENU: readonly MenuItem[] = [
   // Pizza
   { id: "m-margherita-7", name: "Margherita Pizza 7\"", category: "Pizza", price: 80, note: "Classic cheese & tomato" },
   { id: "m-capsicum-onion-7", name: "Capsicum Onion 7\"", category: "Pizza", price: 100, note: "Crisp capsicum & red onion" },
-  { id: "m-garden-fresh-9", name: "Garden Fresh 9\"", category: "Pizza", price: 250, note: "Veggies, olives & cherry tomato", image: `${import.meta.env.BASE_URL}assets/fursat/garden-pizza.jpg` },
-  { id: "m-full-house-9", name: "Full House 9\"", category: "Pizza", price: 300, note: "Loaded signature pie", image: `${import.meta.env.BASE_URL}assets/fursat/full-house-pizza.jpg` },
+  { id: "m-garden-fresh-9", name: "Garden Fresh 9\"", category: "Pizza", price: 250, note: "Veggies, olives & cherry tomato", image: `${PHOTO_BASE}assets/fursat/garden-pizza.jpg` },
+  { id: "m-full-house-9", name: "Full House 9\"", category: "Pizza", price: 300, note: "Loaded signature pie", image: `${PHOTO_BASE}assets/fursat/full-house-pizza.jpg` },
   { id: "m-smokey-paneer-9", name: "Smokey Paneer 9\"", category: "Pizza", price: 300, note: "Charred paneer & peppers" },
 
   // Pasta & Maggie
-  { id: "m-white-pasta", name: "White Sauce Pasta", category: "Pasta & Maggie", price: 160, note: "Creamy herb & veggies", image: `${import.meta.env.BASE_URL}assets/fursat/white-sauce-pasta.jpg` },
+  { id: "m-white-pasta", name: "White Sauce Pasta", category: "Pasta & Maggie", price: 160, note: "Creamy herb & veggies", image: `${PHOTO_BASE}assets/fursat/white-sauce-pasta.jpg` },
   { id: "m-red-pasta", name: "Red Sauce Pasta", category: "Pasta & Maggie", price: 170, note: "Tangy tomato basil" },
-  { id: "m-veg-maggie", name: "Veg Maggie", category: "Pasta & Maggie", price: 80, note: "Fresh veggies & masala", image: `${import.meta.env.BASE_URL}assets/fursat/veg-maggie.jpg` },
-  { id: "m-cheese-maggie", name: "Cheese Maggie", category: "Pasta & Maggie", price: 100, note: "Loaded melted cheese", image: `${import.meta.env.BASE_URL}assets/fursat/cheese-maggie.jpg` },
+  { id: "m-veg-maggie", name: "Veg Maggie", category: "Pasta & Maggie", price: 80, note: "Fresh veggies & masala", image: `${PHOTO_BASE}assets/fursat/veg-maggie.jpg` },
+  { id: "m-cheese-maggie", name: "Cheese Maggie", category: "Pasta & Maggie", price: 100, note: "Loaded melted cheese", image: `${PHOTO_BASE}assets/fursat/cheese-maggie.jpg` },
 
   // Fries & Small Eats
-  { id: "m-salted-fries", name: "Salted Fries", category: "Fries & Small Eats", price: 100, note: "Golden crisp fries", image: `${import.meta.env.BASE_URL}assets/fursat/salted-fries.jpg` },
-  { id: "m-peri-fries", name: "Peri Peri Fries", category: "Fries & Small Eats", price: 120, note: "Spiced peri peri dusting", image: `${import.meta.env.BASE_URL}assets/fursat/peri-peri-fries.jpg` },
+  { id: "m-salted-fries", name: "Salted Fries", category: "Fries & Small Eats", price: 100, note: "Golden crisp fries", image: `${PHOTO_BASE}assets/fursat/salted-fries.jpg` },
+  { id: "m-peri-fries", name: "Peri Peri Fries", category: "Fries & Small Eats", price: 120, note: "Spiced peri peri dusting", image: `${PHOTO_BASE}assets/fursat/peri-peri-fries.jpg` },
   { id: "m-cheesey-fries", name: "Cheesey Fries", category: "Fries & Small Eats", price: 150, note: "Warm cheese drizzle" },
-  { id: "m-classic-wedges", name: "Classic Wedges", category: "Fries & Small Eats", price: 150, note: "Herb-roasted potato wedges", image: `${import.meta.env.BASE_URL}assets/fursat/classic-wedges.jpg` },
+  { id: "m-classic-wedges", name: "Classic Wedges", category: "Fries & Small Eats", price: 150, note: "Herb-roasted potato wedges", image: `${PHOTO_BASE}assets/fursat/classic-wedges.jpg` },
   { id: "m-peri-wedges", name: "Peri Peri Wedges", category: "Fries & Small Eats", price: 160, note: "Spicy seasoned wedges" },
-  { id: "m-garlic-bread", name: "Garlic Bread", category: "Fries & Small Eats", price: 100, note: "Toasted garlic herb slices", image: `${import.meta.env.BASE_URL}assets/fursat/garlic-bread.jpg` },
-  { id: "m-stuffed-gb", name: "Stuffed Garlic Bread", category: "Fries & Small Eats", price: 140, note: "Cheese & corn stuffed", image: `${import.meta.env.BASE_URL}assets/fursat/stuffed-garlic-bread.jpg` },
-  { id: "m-loaded-nachos", name: "Loaded Nachos", category: "Fries & Small Eats", price: 130, note: "Cheese, salsa, jalapeños", image: `${import.meta.env.BASE_URL}assets/fursat/loaded-nachos.jpg` },
-  { id: "m-vada-paw", name: "Vada Paw", category: "Fries & Small Eats", price: 50, note: "Chutney & fried chilli", image: `${import.meta.env.BASE_URL}assets/fursat/vada-paw.jpg` },
+  { id: "m-garlic-bread", name: "Garlic Bread", category: "Fries & Small Eats", price: 100, note: "Toasted garlic herb slices", image: `${PHOTO_BASE}assets/fursat/garlic-bread.jpg` },
+  { id: "m-stuffed-gb", name: "Stuffed Garlic Bread", category: "Fries & Small Eats", price: 140, note: "Cheese & corn stuffed", image: `${PHOTO_BASE}assets/fursat/stuffed-garlic-bread.jpg` },
+  { id: "m-loaded-nachos", name: "Loaded Nachos", category: "Fries & Small Eats", price: 130, note: "Cheese, salsa, jalapeños", image: `${PHOTO_BASE}assets/fursat/loaded-nachos.jpg` },
+  { id: "m-vada-paw", name: "Vada Paw", category: "Fries & Small Eats", price: 50, note: "Chutney & fried chilli", image: `${PHOTO_BASE}assets/fursat/vada-paw.jpg` },
 
   // Wraps & Momos
   { id: "m-classic-wrap", name: "Classic Wrap", category: "Wraps & Momos", price: 80, note: "Grilled tortilla roll" },
-  { id: "m-paneer-wrap", name: "Paneer Wrap", category: "Wraps & Momos", price: 90, note: "Spiced paneer & crunch", image: `${import.meta.env.BASE_URL}assets/fursat/paneer-wrap.jpg` },
+  { id: "m-paneer-wrap", name: "Paneer Wrap", category: "Wraps & Momos", price: 90, note: "Spiced paneer & crunch", image: `${PHOTO_BASE}assets/fursat/paneer-wrap.jpg` },
   { id: "m-veg-momos", name: "Veg Steamed Momos", category: "Wraps & Momos", price: 100, note: "Served with red chutney" },
   { id: "m-paneer-momos", name: "Paneer Steamed Momos", category: "Wraps & Momos", price: 120, note: "Soft paneer filling" },
 
   // Coffee & Drinks (from café photos & offerings; pricing on request)
-  { id: "m-hazelnut-latte", name: "Hazelnut Latte", category: "Coffee & Drinks", price: null, note: "Hot espresso & roasted nut", image: `${import.meta.env.BASE_URL}assets/fursat/hazelnut-latte.jpg` },
-  { id: "m-hot-mocha", name: "Whipped Hot Mocha", category: "Coffee & Drinks", price: null, note: "Espresso, cocoa & cream", image: `${import.meta.env.BASE_URL}assets/fursat/hot-mocha.jpg` },
-  { id: "m-marsh-cocoa", name: "Marshmallow Hot Cocoa", category: "Coffee & Drinks", price: null, note: "Warm chocolate & marshmallows", image: `${import.meta.env.BASE_URL}assets/fursat/marshmallow-cocoa.jpg` },
-  { id: "m-biscoff-shake", name: "Biscoff Cold Coffee", category: "Coffee & Drinks", price: null, note: "Biscuit caramel shake", image: `${import.meta.env.BASE_URL}assets/fursat/biscoff-shake.jpg` },
-  { id: "m-kitkat-shake", name: "KitKat Shake", category: "Coffee & Drinks", price: null, note: "Thick chocolate crunch", image: `${import.meta.env.BASE_URL}assets/fursat/kitkat-shake.jpg` },
-  { id: "m-hazelnut-shake", name: "Hazelnut Shake", category: "Coffee & Drinks", price: null, note: "Chilled chocolate hazelnut", image: `${import.meta.env.BASE_URL}assets/fursat/hazelnut-shake.jpg` },
-  { id: "m-strawberry-matcha", name: "Strawberry Matcha", category: "Coffee & Drinks", price: null, note: "Layered berry & green tea", image: `${import.meta.env.BASE_URL}assets/fursat/strawberry-matcha.jpg` },
-  { id: "m-lemon-iced-tea", name: "Lemon Mint Iced Tea", category: "Coffee & Drinks", price: null, note: "Refreshing citrus cooler", image: `${import.meta.env.BASE_URL}assets/fursat/lemon-iced-tea.jpg` },
+  { id: "m-hazelnut-latte", name: "Hazelnut Latte", category: "Coffee & Drinks", price: null, note: "Hot espresso & roasted nut", image: `${PHOTO_BASE}assets/fursat/hazelnut-latte.jpg` },
+  { id: "m-hot-mocha", name: "Whipped Hot Mocha", category: "Coffee & Drinks", price: null, note: "Espresso, cocoa & cream", image: `${PHOTO_BASE}assets/fursat/hot-mocha.jpg` },
+  { id: "m-marsh-cocoa", name: "Marshmallow Hot Cocoa", category: "Coffee & Drinks", price: null, note: "Warm chocolate & marshmallows", image: `${PHOTO_BASE}assets/fursat/marshmallow-cocoa.jpg` },
+  { id: "m-biscoff-shake", name: "Biscoff Cold Coffee", category: "Coffee & Drinks", price: null, note: "Biscuit caramel shake", image: `${PHOTO_BASE}assets/fursat/biscoff-shake.jpg` },
+  { id: "m-kitkat-shake", name: "KitKat Shake", category: "Coffee & Drinks", price: null, note: "Thick chocolate crunch", image: `${PHOTO_BASE}assets/fursat/kitkat-shake.jpg` },
+  { id: "m-hazelnut-shake", name: "Hazelnut Shake", category: "Coffee & Drinks", price: null, note: "Chilled chocolate hazelnut", image: `${PHOTO_BASE}assets/fursat/hazelnut-shake.jpg` },
+  { id: "m-strawberry-matcha", name: "Strawberry Matcha", category: "Coffee & Drinks", price: null, note: "Layered berry & green tea", image: `${PHOTO_BASE}assets/fursat/strawberry-matcha.jpg` },
+  { id: "m-lemon-iced-tea", name: "Lemon Mint Iced Tea", category: "Coffee & Drinks", price: null, note: "Refreshing citrus cooler", image: `${PHOTO_BASE}assets/fursat/lemon-iced-tea.jpg` },
 
   // Desserts
   { id: "m-choco-lava", name: "Choco Lava", category: "Desserts", price: 80, note: "Warm molten cake" },
@@ -318,22 +323,22 @@ export const FULL_MENU: readonly MenuItem[] = [
 
 export const CAFE_GALLERY = [
   {
-    src: `${import.meta.env.BASE_URL}assets/fursat/storefront.jpg`,
+    src: `${PHOTO_BASE}assets/fursat/storefront.jpg`,
     title: "Kutchery Rd Entrance",
     caption: "Near Bata Showroom, Nirala Nagar, Raebareli",
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/fursat/interior-booths.jpg`,
+    src: `${PHOTO_BASE}assets/fursat/interior-booths.jpg`,
     title: "Unfiltered Friends Booth",
     caption: "Plush red velvet seating for groups & family",
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/fursat/interior-lounge.jpg`,
+    src: `${PHOTO_BASE}assets/fursat/interior-lounge.jpg`,
     title: "Main Café Lounge",
     caption: "Relaxed indoor seating open 11 AM to 10 PM",
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/fursat/visitor-burgers.jpg`,
+    src: `${PHOTO_BASE}assets/fursat/visitor-burgers.jpg`,
     title: "Guest Highlight — Burgers",
     caption: "Real photo shared by a visitor at Fursat Café",
   },

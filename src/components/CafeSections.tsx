@@ -7,6 +7,7 @@ import {
   MENU_CATEGORIES,
   MenuCategory,
   MenuItem,
+  PHOTO_BASE,
 } from "../lib/constants";
 import { POLICIES, PolicyId } from "../lib/policies";
 import { MenuConfigOverride } from "../lib/orders";
@@ -76,7 +77,7 @@ export function CafeSections({
               type="button"
               onClick={() =>
                 onOpenLightbox(
-                  `${import.meta.env.BASE_URL}assets/fursat/menu-card.jpg`,
+                  `${PHOTO_BASE}assets/fursat/menu-card.jpg`,
                   "Fursat Café Printed Menu Card",
                   "Burgers, Pizza, Pasta, Momos, Fries, Small Eats, Wraps, Maggie & Desserts",
                 )
