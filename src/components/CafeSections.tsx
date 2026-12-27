@@ -9,12 +9,14 @@ import {
   MenuItem,
 } from "../lib/constants";
 import { POLICIES, PolicyId } from "../lib/policies";
+import { MenuConfigOverride } from "../lib/orders";
 
 interface CafeSectionsProps {
   onAddMenuItem: (item: MenuItem) => void;
   onOpenLightbox: (src: string, title: string, caption: string) => void;
   onOpenCart: () => void;
   cartCount: number;
+  menuOverrides?: Record<string, MenuConfigOverride>;
   allowThirdPartyMedia: boolean;
   onEnableThirdPartyMedia: () => void;
   onOpenPolicy: (id: PolicyId) => void;
@@ -26,6 +28,7 @@ export function CafeSections({
   onOpenLightbox,
   onOpenCart,
   cartCount,
+  menuOverrides,
   allowThirdPartyMedia,
   onEnableThirdPartyMedia,
   onOpenPolicy,
@@ -33,8 +36,20 @@ export function CafeSections({
 }: CafeSectionsProps) {
   const [category, setCategory] = useState<MenuCategory>("All");
 
+  const resolvedMenu = FULL_MENU.map((item) => {
+    const ov = menuOverrides?.[item.id];
+    if (!ov) return { ...item, available: true };
+    return {
+      ...item,
+      price: ov.price !== undefined ? ov.price : item.price,
+      available: ov.available !== false,
+    };
+  });
+
   const visibleItems =
-    category === "All" ? FULL_MENU : FULL_MENU.filter((i) => i.category === category);
+    category === "All"
+      ? resolvedMenu
+      : resolvedMenu.filter((i) => i.category === category);
 
   const featuredWithPhoto = visibleItems.filter((i) => i.image);
   const compactItems = visibleItems.filter((i) => !i.image);
@@ -147,10 +162,21 @@ export function CafeSections({
                     </span>
                     <button
                       type="button"
+                      disabled={!item.available}
                       onClick={() => onAddMenuItem(item)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#2F2219]/25 px-3 py-1 text-xs font-semibold text-[#2F2219] hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-[#F2ECE4] transition-colors cursor-pointer"
+                      className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                        item.available
+                          ? "border-[#2F2219]/25 text-[#2F2219] hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-[#F2ECE4] cursor-pointer"
+                          : "border-[#9E4632]/30 text-[#8A2B17] bg-[#FBE9E5] cursor-not-allowed"
+                      }`}
                     >
-                      <Plus size={12} /> Add
+                      {item.available ? (
+                        <>
+                          <Plus size={12} /> Add
+                        </>
+                      ) : (
+                        "Sold Out"
+                      )}
                     </button>
                   </div>
                 </div>
@@ -186,11 +212,16 @@ export function CafeSections({
                     </span>
                     <button
                       type="button"
+                      disabled={!item.available}
                       onClick={() => onAddMenuItem(item)}
-                      aria-label={`Add ${item.name} to order`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#2F2219]/25 text-[#2F2219] hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-[#F2ECE4] transition-colors cursor-pointer"
+                      aria-label={item.available ? `Add ${item.name} to order` : `${item.name} is sold out`}
+                      className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full border px-2 text-[11px] font-bold transition-colors ${
+                        item.available
+                          ? "border-[#2F2219]/25 text-[#2F2219] hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-[#F2ECE4] cursor-pointer"
+                          : "border-[#9E4632]/30 text-[#8A2B17] bg-[#FBE9E5] cursor-not-allowed"
+                      }`}
                     >
-                      <Plus size={14} />
+                      {item.available ? <Plus size={14} /> : "Out"}
                     </button>
                   </div>
                 </div>

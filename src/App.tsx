@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { collection, limit, onSnapshot, query } from "firebase/firestore";
 import { Navbar, NavbarHandle, NavSection } from "./components/Navbar";
 import { SplashCanvas } from "./components/SplashCanvas";
 import { ScrollFilmStage, ScrollFilmTelemetry } from "./components/ScrollFilmStage";
@@ -15,7 +16,10 @@ import { CafeChatWidget } from "./components/CafeChatWidget";
 import { PolicyModal } from "./components/PolicyModal";
 import { AuthModal } from "./components/AuthModal";
 import { OrdersPanel } from "./components/OrdersPanel";
+import { AdminDashboard } from "./components/AdminDashboard";
 import { useAuth } from "./components/AuthContext";
+import { db } from "./lib/firebase";
+import { MenuConfigOverride } from "./lib/orders";
 import {
   CookieBanner,
   CookieConsent,
@@ -47,11 +51,36 @@ export default function App() {
   const [activePolicy, setActivePolicy] = useState<PolicyId | null>(null);
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
   const [ordersMode, setOrdersMode] = useState<null | "mine" | "admin">(null);
   const [highlightOrderId, setHighlightOrderId] = useState<string | null>(null);
+  const [menuOverrides, setMenuOverrides] = useState<Record<string, MenuConfigOverride>>({});
   const [cookieConsent, setCookieConsent] = useState<CookieConsent | null>(() =>
     typeof window !== "undefined" ? readStoredConsent() : null,
   );
+
+  // Sync live menu overrides (prices / sold-out toggles) managed in the Admin Panel
+  useEffect(() => {
+    const q = query(collection(db, "menuConfig"), limit(100));
+    const unsubscribe = onSnapshot(
+      q,
+      (snap) => {
+        const next: Record<string, MenuConfigOverride> = {};
+        snap.docs.forEach((d) => {
+          const data = d.data();
+          next[d.id] = {
+            price: typeof data.price === "number" ? data.price : data.price === null ? null : null,
+            available: data.available !== false,
+          };
+        });
+        setMenuOverrides(next);
+      },
+      () => {
+        // Silently keep default printed menu if offline or rules still propagating
+      },
+    );
+    return unsubscribe;
+  }, []);
 
   const lastWarmRef = useRef(false);
 
@@ -105,6 +134,10 @@ export default function App() {
   // Keyboard navigation for the 3D carousel
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (adminOpen) {
+        if (e.key === "Escape") setAdminOpen(false);
+        return;
+      }
       if (authModalOpen) {
         if (e.key === "Escape") setAuthModalOpen(false);
         return;
@@ -137,7 +170,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openPanel, chatOpen, activePolicy, cookieSettingsOpen, authModalOpen, ordersMode]);
+  }, [openPanel, chatOpen, activePolicy, cookieSettingsOpen, authModalOpen, ordersMode, adminOpen]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -293,6 +326,7 @@ export default function App() {
         onOpenLightbox={handleOpenLightbox}
         onOpenCart={() => setOpenPanel("cart")}
         cartCount={cartCount}
+        menuOverrides={menuOverrides}
         allowThirdPartyMedia={allowThirdPartyMedia}
         onEnableThirdPartyMedia={handleEnableThirdPartyMedia}
         onOpenPolicy={(id) => setActivePolicy(id)}
@@ -304,6 +338,7 @@ export default function App() {
         inspectedItem={inspectedItem}
         lightbox={lightbox}
         cart={cart}
+        menuOverrides={menuOverrides}
         onClose={() => setOpenPanel(null)}
         onAddMenuItem={handleAddMenuItem}
         onAddSignatureItem={handleAddSignatureItem}
@@ -326,6 +361,10 @@ export default function App() {
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         onOpenOrders={(mode) => {
+          if (mode === "admin") {
+            setAdminOpen(true);
+            return;
+          }
           setHighlightOrderId(null);
           setOrdersMode(mode);
         }}
@@ -335,9 +374,23 @@ export default function App() {
       <OrdersPanel
         mode={ordersMode}
         highlightOrderId={highlightOrderId}
-        onSwitchMode={(mode) => setOrdersMode(mode)}
+        onSwitchMode={(mode) => {
+          if (mode === "admin") {
+            setOrdersMode(null);
+            setAdminOpen(true);
+            return;
+          }
+          setOrdersMode(mode);
+        }}
         onClose={() => setOrdersMode(null)}
         onOpenAuth={() => setAuthModalOpen(true)}
+        onToast={showToast}
+      />
+
+      <AdminDashboard
+        isOpen={adminOpen}
+        menuOverrides={menuOverrides}
+        onClose={() => setAdminOpen(false)}
         onToast={showToast}
       />
 

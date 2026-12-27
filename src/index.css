@@ -41,35 +41,37 @@
   --oy: 0px;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html {
-  background: var(--linen);
-  color: var(--ink);
-  font-family: "Manrope", system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: auto;
-}
+  html {
+    background: var(--linen);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
 
-html.splash-lock {
-  overflow: hidden;
-}
+  html.splash-lock {
+    overflow: hidden;
+  }
 
-body {
-  overflow-x: hidden;
-  background: var(--linen);
-  color: var(--ink);
-}
+  body {
+    overflow-x: hidden;
+    background: var(--linen);
+    color: var(--ink);
+  }
 
-button,
-a {
-  font-family: inherit;
-  color: inherit;
+  button,
+  a {
+    font-family: inherit;
+    color: inherit;
+  }
 }
 
 button:focus-visible,
@@ -103,8 +105,8 @@ input:focus-visible {
 .site-nav.nav-scrolled {
   background: linear-gradient(
     to bottom,
-    rgba(242, 236, 228, 0.94) 0%,
-    rgba(242, 236, 228, 0.72) 72%,
+    rgba(242, 236, 228, 0.97) 0%,
+    rgba(242, 236, 228, 0.92) 72%,
     rgba(242, 236, 228, 0) 100%
   );
 }
@@ -636,6 +638,11 @@ html.in .hero-head {
   color: rgba(47, 34, 25, 0.58);
 }
 
+/* Desktop keeps panels positioned freely inside .carousel-frame */
+.carousel-mobile-dock {
+  display: contents;
+}
+
 .products-anchor {
   position: relative;
   width: 100%;
@@ -738,28 +745,53 @@ html.in .hero-head {
     height: 100%;
   }
 
+  .carousel-mobile-dock {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+  }
+
   .bag-info-panel {
-    left: 20px;
-    right: 20px;
-    bottom: 132px;
-    max-width: none;
+    position: static;
+    max-width: 100%;
     text-align: center;
+    pointer-events: auto;
+  }
+
+  .bag-notes {
+    margin-top: 6px;
   }
 
   .bag-actions-panel {
-    left: 20px;
-    right: 20px;
-    bottom: 66px;
+    position: static;
     align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .bag-price-row {
+    gap: 12px;
+  }
+
+  .bag-cta-row {
     gap: 10px;
   }
 
   .carousel-controls {
-    bottom: 20px;
+    position: static;
+    transform: none;
+    pointer-events: auto;
   }
 
   .carousel-bag-label-top {
-    top: max(108px, 15vh);
+    top: max(116px, 14vh);
+    width: calc(100% - 32px);
   }
 
   .fursat-section {

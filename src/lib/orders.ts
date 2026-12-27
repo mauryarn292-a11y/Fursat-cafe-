@@ -396,3 +396,31 @@ export async function fetchOrderItems(orderId: string): Promise<OrderItemRecord[
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }
+
+export interface MenuConfigOverride {
+  price: number | null;
+  available: boolean;
+}
+
+export async function saveMenuConfig(
+  itemId: string,
+  config: { price: number | null; available: boolean },
+): Promise<void> {
+  const safeId = sanitizeId(itemId);
+  const path = `menuConfig/${safeId}`;
+  try {
+    const payload: Record<string, unknown> = {
+      available: Boolean(config.available),
+      updatedAt: serverTimestamp(),
+    };
+    if (config.price !== null && Number.isFinite(config.price) && config.price >= 0) {
+      payload.price = Math.min(5000, Math.round(config.price));
+    } else {
+      payload.price = null;
+    }
+    await setDoc(doc(db, "menuConfig", safeId), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+

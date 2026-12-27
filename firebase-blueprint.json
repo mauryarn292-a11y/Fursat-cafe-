@@ -208,6 +208,24 @@
         "isPriceOnConfirm",
         "createdAt"
       ]
+    },
+    "MenuConfig": {
+      "title": "MenuConfig",
+      "description": "Admin-managed live price override and availability toggle for a menu item.",
+      "type": "object",
+      "properties": {
+        "price": {
+          "type": "number"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["available", "updatedAt"]
     }
   },
   "firestore": {
@@ -226,6 +244,10 @@
     "/orders/{orderId}/items/{itemId}": {
       "schema": { "$ref": "#/entities/OrderItem" },
       "description": "Line items belonging to a specific order."
+    },
+    "/menuConfig/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuConfig" },
+      "description": "Live public menu price overrides and sold-out flags managed by café admin."
     }
   }
 }

@@ -10,6 +10,7 @@ import { BLUEPRINT_LIMITS } from "../lib/firebase";
 import {
   calcDeliveryFee,
   FREE_DELIVERY_THRESHOLD,
+  MenuConfigOverride,
   OrderType,
   PaymentMethod,
   placeOnlineOrder,
@@ -35,6 +36,7 @@ interface OverlaysProps {
   inspectedItem: SignatureShowcaseItem | null;
   lightbox: LightboxPayload | null;
   cart: CartItem[];
+  menuOverrides?: Record<string, MenuConfigOverride>;
   onClose: () => void;
   onAddMenuItem: (item: MenuItem) => void;
   onAddSignatureItem: (item: SignatureShowcaseItem) => void;
@@ -50,6 +52,7 @@ export function Overlays({
   inspectedItem,
   lightbox,
   cart,
+  menuOverrides,
   onClose,
   onAddMenuItem,
   onAddSignatureItem,
@@ -117,7 +120,15 @@ export function Overlays({
     );
   }
 
-  const filteredMenu = FULL_MENU.filter((m) => {
+  const filteredMenu = FULL_MENU.map((m) => {
+    const ov = menuOverrides?.[m.id];
+    if (!ov) return { ...m, available: true };
+    return {
+      ...m,
+      price: ov.price !== undefined ? ov.price : m.price,
+      available: ov.available !== false,
+    };
+  }).filter((m) => {
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -315,11 +326,16 @@ export function Overlays({
                     </span>
                     <button
                       type="button"
+                      disabled={!item.available}
                       onClick={() => onAddMenuItem(item)}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#2F2219]/25 text-[#2F2219] hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-[#F2ECE4] cursor-pointer"
-                      aria-label={`Add ${item.name}`}
+                      className={`inline-flex h-7 min-w-7 px-1.5 items-center justify-center rounded-full border text-[10px] font-bold ${
+                        item.available
+                          ? "border-[#2F2219]/25 text-[#2F2219] hover:bg-[#8B5E3C] hover:border-[#8B5E3C] hover:text-[#F2ECE4] cursor-pointer"
+                          : "border-[#9E4632]/30 text-[#8A2B17] bg-[#FBE9E5] cursor-not-allowed"
+                      }`}
+                      aria-label={item.available ? `Add ${item.name}` : `${item.name} sold out`}
                     >
-                      <Plus size={13} />
+                      {item.available ? <Plus size={13} /> : "Out"}
                     </button>
                   </div>
                 </div>

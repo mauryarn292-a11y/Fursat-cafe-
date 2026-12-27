@@ -429,8 +429,8 @@ export function BagCarouselStage({
       const h = mount.clientHeight || window.innerHeight;
       camera.aspect = w / Math.max(1, h);
       const compact = w < 820;
-      camera.position.set(0, compact ? 1.85 : 2.02, compact ? 10.2 : 8.3);
-      camera.lookAt(0, compact ? 0.7 : 0.96, 0);
+      camera.position.set(0, compact ? 1.75 : 2.02, compact ? 10.6 : 8.3);
+      camera.lookAt(0, compact ? 0.35 : 0.96, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -599,64 +599,66 @@ export function BagCarouselStage({
           <div className="sub">Fursat Signatures · Drag or click any card</div>
         </div>
 
-        <div className="bag-info-panel">
-          <div className="bag-kicker">
-            {item.tag} · {item.category}
+        <div className="carousel-mobile-dock">
+          <div className="bag-info-panel">
+            <div className="bag-kicker">
+              {item.tag} · {item.category}
+            </div>
+            <h2 className="bag-title">{item.name}</h2>
+            <p className="bag-notes">{item.notes}</p>
           </div>
-          <h2 className="bag-title">{item.name}</h2>
-          <p className="bag-notes">{item.notes}</p>
-        </div>
 
-        <div className="carousel-controls" role="group" aria-label="Signature showcase controls">
-          <button
-            type="button"
-            className="carousel-arrow"
-            onClick={prev}
-            aria-label="Previous dish"
-          >
-            <ChevronLeft size={18} />
-          </button>
-
-          <div className="carousel-dots">
-            {SIGNATURE_ITEMS.map((entry, idx) => (
+          <div className="bag-actions-panel">
+            <div className="bag-price-row">
+              <span className="bag-price">{item.priceLabel}</span>
               <button
-                key={entry.id}
                 type="button"
-                className="carousel-dot"
-                data-active={idx === activeIndex ? "true" : "false"}
-                aria-label={`Select ${entry.name}`}
-                onClick={() => onActiveIndexChange(idx)}
-              />
-            ))}
+                onClick={onJumpToMenu}
+                className="bag-weight underline underline-offset-4 cursor-pointer hover:opacity-80"
+              >
+                Full menu ↓
+              </button>
+            </div>
+            <div className="bag-cta-row">
+              <button type="button" className="cta-outline" onClick={() => onInspectItem(item)}>
+                Details
+              </button>
+              <button type="button" className="cta-mocha" onClick={() => onAddToCart(item)}>
+                Add to Order
+              </button>
+            </div>
           </div>
 
-          <button
-            type="button"
-            className="carousel-arrow"
-            onClick={next}
-            aria-label="Next dish"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-
-        <div className="bag-actions-panel">
-          <div className="bag-price-row">
-            <span className="bag-price">{item.priceLabel}</span>
+          <div className="carousel-controls" role="group" aria-label="Signature showcase controls">
             <button
               type="button"
-              onClick={onJumpToMenu}
-              className="bag-weight underline underline-offset-4 cursor-pointer hover:opacity-80"
+              className="carousel-arrow"
+              onClick={prev}
+              aria-label="Previous dish"
             >
-              Full menu ↓
+              <ChevronLeft size={18} />
             </button>
-          </div>
-          <div className="bag-cta-row">
-            <button type="button" className="cta-outline" onClick={() => onInspectItem(item)}>
-              Details
-            </button>
-            <button type="button" className="cta-mocha" onClick={() => onAddToCart(item)}>
-              Add to Order
+
+            <div className="carousel-dots">
+              {SIGNATURE_ITEMS.map((entry, idx) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  className="carousel-dot"
+                  data-active={idx === activeIndex ? "true" : "false"}
+                  aria-label={`Select ${entry.name}`}
+                  onClick={() => onActiveIndexChange(idx)}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="carousel-arrow"
+              onClick={next}
+              aria-label="Next dish"
+            >
+              <ChevronRight size={18} />
             </button>
           </div>
         </div>

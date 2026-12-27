@@ -105,6 +105,14 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidMenuConfig(data) {
+      return data.keys().hasAll(['available', 'updatedAt'])
+        && data.keys().hasOnly(['price', 'available', 'updatedAt'])
+        && data.available is bool
+        && (!('price' in data) || data.price == null || (data.price is number && data.price >= 0 && data.price <= 5000))
+        && data.updatedAt is timestamp;
+    }
+
     // ── /users/{userId} (PII strictly isolated) ───────────────────────────────
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
@@ -211,6 +219,25 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if isAdmin() && isValidId(orderId) && isValidId(itemId);
       }
+    }
+
+    // ── /menuConfig/{itemId} (public catalog overrides, admin write only) ────
+    match /menuConfig/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+
+      allow create: if isAdmin()
+        && isValidId(itemId)
+        && isValidMenuConfig(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(itemId)
+        && isValidMenuConfig(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['price', 'available', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(itemId);
     }
   }
 }

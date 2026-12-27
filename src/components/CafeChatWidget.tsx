@@ -170,7 +170,7 @@ export function CafeChatWidget({
 
   return (
     <div
-      className={`fixed bottom-5 right-5 z-[55] flex flex-col items-end gap-3 transition-opacity duration-500 ${
+      className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[60] flex flex-col items-end gap-3 transition-opacity duration-500 ${
         visible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
@@ -178,7 +178,7 @@ export function CafeChatWidget({
         <section
           role="dialog"
           aria-label="Fursat Café AI Assistant"
-          className="w-[min(360px,calc(100vw-2.25rem))] h-[min(520px,calc(100vh-6.5rem))] rounded-2xl flex flex-col overflow-hidden shadow-2xl border"
+          className="w-[min(368px,calc(100vw-2rem))] h-[min(500px,calc(100vh-10rem))] rounded-2xl flex flex-col overflow-hidden shadow-2xl border"
           style={{
             backgroundColor: "#F2ECE4",
             borderColor: "rgba(47, 34, 25, 0.16)",
